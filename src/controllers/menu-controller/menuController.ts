@@ -9,12 +9,11 @@ export default async function getRestoMenuController(
     req: Request,
     res: Response,
 ): Promise<void> {
-    // Dari server, bukan dari query frontend, supaya kasir tidak bisa meminta channel lain
     const distChan = process.env.POS_DIST_CHAN || "01";
 
     try {
         const items = await getRestoMenu(distChan) as IResponseMenu;
-        const listMenu = items.d.results[0].listMenu.results
+        const listMenu = items?.d?.results ?? [];
 
         res.status(200).json({
             success: true,

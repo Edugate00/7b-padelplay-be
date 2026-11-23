@@ -1,23 +1,39 @@
-// interfaces/resto/menu-interface.ts
-export interface IRestoMenuItem {
-    material: string;
-    materialDesc: string;
-    materialCondition: string;
-    unit: string;
-    unitDesc: string;
-    unitPrice: number;
+export interface IMenuOptionOData {
+    materialName: string;
+    groupId: string;
+    substitutionNumber: string;
+    optionGroupDescription: string;
+    unitOfMeasure: string;
+    quantity: string;
+    optionDescription: string;
+    optionId: string;
+}
+
+export interface IMenuItemOData {
+    distChan: string;
     imgUrl: string;
-    category: "Minuman" | "Makanan" | "";
+    unitDesc: string;
+    unitPrice: string;
+    unit: string;
+    materialCondition: string;
+    materialDesc: string;
+    materialName: string;
+    category: string;
+    listOption?: {
+        results: IMenuOptionOData[];
+    };
 }
 
 export interface IResponseMenu {
-    d: {
-        results: [
-            {
-                listMenu: {
-                    results: IRestoMenuItem[]
-                }
-            }
-        ]
-    }
+    d: { results: IMenuItemOData[] };
+}
+
+export interface IResponseMenuOption {
+    d: { results: IMenuOptionOData[] };
+}
+
+export interface IOptionGroup {
+    groupId: string;
+    groupLabel: string;
+    options: { key: string; label: string }[];
 }
