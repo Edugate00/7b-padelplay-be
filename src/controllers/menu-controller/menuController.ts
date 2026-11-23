@@ -1,4 +1,3 @@
-// controllers/resto-controller/menuController.ts
 import { Request, Response } from "express";
 import axios from "axios";
 import { getRestoMenu } from "../../utils/oDataRequest/OData-Resto";
