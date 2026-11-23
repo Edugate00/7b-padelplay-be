@@ -21,6 +21,7 @@ export default async function getRestoMenuController(
             data: { listMenu },
         });
     } catch (error) {
+        console.error(error)
         if (axios.isAxiosError(error)) {
             logger.error(
                 {
