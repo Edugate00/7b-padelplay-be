@@ -11,17 +11,16 @@ export const paymentXenditController = async (
     req: Request,
     res: Response,
 ) => {
-    const { bookingID } = res.locals.order;
-    const priceDetails = (await getPriceSO(bookingID)) as PriceDetail;
-    if (!priceDetails || typeof priceDetails.SalesOrderPrice !== "number") {
-        res.status(404).json({
-            success: false,
-            message: `Price for booking ${bookingID} not found.`,
-        });
-        return;
-    }
-
     try {
+        const { bookingID } = res.locals.order;
+        const priceDetails = (await getPriceSO(bookingID)) as PriceDetail;
+        if (!priceDetails || typeof priceDetails.SalesOrderPrice !== "number") {
+            res.status(404).json({
+                success: false,
+                message: `Price for booking ${bookingID} not found.`,
+            });
+            return;
+        }
         const amount = Math.round(priceDetails.SalesOrderPrice);
 
         const payload = {
