@@ -7,6 +7,7 @@ import {
 } from "../../interfaces/auth/auth-interfaces";
 import { decryptId, generateJWT, verifyJWT } from "../../utils/encryptDecrpyt";
 import { getUserByID } from "../../model/auth/user/user";
+import { logger } from "../../config/logger/pino";
 
 export default async function verifyToken(
   req: Request,
@@ -27,16 +28,18 @@ export default async function verifyToken(
   }
 
   // --> get token
+
   const token = authHeader.startsWith("Bearer ")
     ? authHeader.split(" ")[1]
     : authHeader;
 
   try {
-    const decodedToken = (await verifyJWT(token as string)) as JwtPayload;
+    const decodedToken = (await verifyJWT(token)) as JwtPayload;
 
     // --> Get fresh user data from SAP DB
     const encryptedUserID = decodedToken.serilizedUser.UserID;
     const decryptedUserID = decryptId(encryptedUserID);
+
     const userData = (await getUserByID(decryptedUserID)) as IResponseUserByID;
 
     // --> user not found and will return Unauthorized (401)
@@ -49,7 +52,7 @@ export default async function verifyToken(
     }
 
     const fullUser = {
-      UserID: encryptedUserID,
+      UserID: userData.USER_ID,
       Fullname: (userData.USER_FULLNAME || "").trim(),
       Email: (userData.USER_EMAIL || decodedToken.serilizedUser?.Email || "").trim(),
       IsVerified: userData.IS_VERIFIED === "X",

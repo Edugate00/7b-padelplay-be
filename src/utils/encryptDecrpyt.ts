@@ -41,20 +41,26 @@ export function generateJWT(serilizedUser: ISerilizeUser) {
   );
 }
 
-export function verifyJWT(jwtToken: string) {
-  return new Promise((resolve, reject) => {
-    const jwtSecretToken = process.env.SECRET_KEY_JWT as string;
-    try {
-      const decoded = jwt.verify(jwtToken, jwtSecretToken);
-      resolve(decoded);
-    } catch (error: jwt.VerifyErrors | unknown) {
-      const jwtError = error as jwt.VerifyErrors;
-      reject({
-        errorName: jwtError.name,
-        message: jwtError.message,
-      } as CustomVerifyJWT);
+export async function verifyJWT(jwtToken: string): Promise<JwtPayload> {
+  const jwtSecretToken = process.env.SECRET_KEY_JWT;
+
+  if (!jwtSecretToken) {
+    throw new Error("SECRET_KEY_JWT is not configured");
+  }
+
+  try {
+    const decoded = jwt.verify(jwtToken, jwtSecretToken);
+    return decoded as JwtPayload;
+  } catch (error) {
+    if (error instanceof jwt.JsonWebTokenError) {
+      throw {
+        errorName: error.name,
+        message: error.message,
+      } as CustomVerifyJWT;
     }
-  });
+
+    throw error;
+  }
 }
 
 export async function verifyJwtToken(strToken: string) {
