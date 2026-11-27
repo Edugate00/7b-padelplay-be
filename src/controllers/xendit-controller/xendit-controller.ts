@@ -74,7 +74,7 @@ export const simulateXenditPaymentController = async (req: Request, res: Respons
     try {
         const xenditClient = xendit
         const response = await xenditClient.post(
-            `https://api.xendit.co/v3/payment_requests/${paymentRequestId}/simulate`,
+            `/v3/payment_requests/${paymentRequestId}/simulate`,
             {
                 "amount": Number(amount),
             },
