@@ -26,6 +26,20 @@ const map = {
         rejectUnauthorized: false,
       })
   },
+  XENDIT: {
+    baseURL: process.env.XENDIT_URL,
+    auth: {
+      username: process.env.API_KEY_XENDIT!, // Basic Auth (secret key)
+      password: "", // kosong
+    },
+    headers: {
+      "Content-Type": "application/json",
+      "api-version": "2024-11-11",
+      Authorization: `Basic ${Buffer.from(`${process.env.API_KEY_XENDIT!}:`).toString("base64")}`,
+    },
+    httpsAgent: defaultHttpsAgent,
+    timeout: 15_000,
+  }
 };
 
 export const axiosService = (key: keyof typeof map) => {
