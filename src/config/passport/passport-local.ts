@@ -5,9 +5,9 @@ import {
   IResponseUserByEmail,
   ISerilizeUser,
 } from "../../interfaces/auth/auth-interfaces";
-import { getUserReceptionist } from "../../model/auth/user/user";
 import { encryptText } from "../../utils/encryptDecrpyt";
 import { logger } from "../logger/pino";
+import { getUserResto } from "../../model/auth/user/user";
 
 export default function (passport: PassportStatic) {
   passport.use(
@@ -25,12 +25,12 @@ export default function (passport: PassportStatic) {
 
         try {
           // Validating email
-          const [user] = (await getUserReceptionist(
+          const [user] = (await getUserResto(
             userEmail
           )) as IResponseUserByEmail[];
 
-          logger.info({data: user, message: "User fetched from DB"});
-          
+          logger.info({ data: user, message: "User fetched from DB" });
+
           if (!user) {
             return done(null, false, {
               message: "Incorrect email or password",
@@ -61,7 +61,6 @@ export default function (passport: PassportStatic) {
             Role: user.ROLE_NAME,
             RoleDesc: user.ROLE_DESC,
             MemberDesc: user.MEMBER_NAME,
-            IsGoogleAccount: user.IS_GOOGLE_ACC,
           } as ISerilizeUser;
 
           done(null, serializedUser);

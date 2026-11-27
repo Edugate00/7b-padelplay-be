@@ -1,13 +1,11 @@
 import { NextFunction, Request, Response } from "express";
 import {
-  IRefreshToken,
   IResponseUserByID,
   ISerilizeUser,
   JwtPayload,
 } from "../../interfaces/auth/auth-interfaces";
 import { decryptId, generateJWT, verifyJWT } from "../../utils/encryptDecrpyt";
 import { getUserByID } from "../../model/auth/user/user";
-import { logger } from "../../config/logger/pino";
 
 export default async function verifyToken(
   req: Request,
@@ -62,8 +60,6 @@ export default async function verifyToken(
       PhoneNumber: userData.PHONE_NUMBER || "",
       Role: userData.ROLE_NAME || "",
       RoleDesc: userData.ROLE_DESC || "",
-      MemberDesc: userData.MEMBER_NAME || "",
-      IsGoogleAccount: userData.IS_GOOGLE_ACC || "",
     } as ISerilizeUser;
 
     const newToken = generateJWT(fullUser);
@@ -73,7 +69,13 @@ export default async function verifyToken(
       user: fullUser,
     };
 
-    req.user = freshCredentials;
+    req.user = {
+      Email: fullUser.Email,
+      UserID: fullUser.UserID,
+      Location: fullUser.Location,
+    };
+    res.locals.user = req.user;
+    res.locals.freshCredentials = freshCredentials;
     next();
   } catch (error) {
     res.status(401).json({

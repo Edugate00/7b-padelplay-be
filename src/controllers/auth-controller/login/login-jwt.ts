@@ -5,7 +5,7 @@ import {
   IAxiosAuthErrorList,
   IUserProfile,
 } from "../../../interfaces/auth/auth-interfaces";
-import { dynamicExpiresJWT } from "../../../utils/encryptDecrpyt";
+import { decryptId, dynamicExpiresJWT } from "../../../utils/encryptDecrpyt";
 
 type PassportInfo = { message?: string } | undefined;
 
@@ -64,7 +64,9 @@ export const loginJWTController = (
 
           req.user = {
             Email: user.Email,
-            UserID: user.UserID,
+            // UserID pada serialized user masih terenkripsi
+            UserID: decryptId(user.UserID),
+            Location: user.Location,
           };
 
           return res.status(200).json({

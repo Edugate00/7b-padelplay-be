@@ -100,7 +100,7 @@ app.get("/healthz", async (req, res) => {
   try {
     res.status(200).json({
       ok: true,
-      service: process.env.SERVICE_NAME ?? "padel-gro-be",
+      service: process.env.SERVICE_NAME ?? "padel-pos-be",
       env: process.env.NODE_ENV ?? "local",
       uptime: process.uptime(),
       timestamp: new Date().toISOString(),
@@ -108,7 +108,7 @@ app.get("/healthz", async (req, res) => {
   } catch (err) {
     res.status(500).json({
       ok: false,
-      service: process.env.SERVICE_NAME ?? "padel-gro-be",
+      service: process.env.SERVICE_NAME ?? "padel-pos-be",
       env: process.env.NODE_ENV ?? "local",
       error: (err as Error).message,
       timestamp: new Date().toISOString(),

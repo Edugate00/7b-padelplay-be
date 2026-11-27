@@ -12,7 +12,6 @@ export interface ISerilizeUser {
   Role: string;
   RoleDesc: string;
   MemberDesc: string;
-  IsGoogleAccount: string;
 }
 
 export interface IRefreshToken {
@@ -55,7 +54,6 @@ export interface JwtPayload {
   exp: number;
   iss: string;
 }
-
 export interface CustomVerifyJWT {
   errorName: "TokenNotFound" | "TokenAlreadyUsed" | "TokenExpiredError";
   message: string;

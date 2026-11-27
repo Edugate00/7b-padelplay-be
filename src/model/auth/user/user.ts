@@ -53,7 +53,7 @@ export async function getUserByID(userID: string): Promise<IResponseUserByID> {
 }
 
 // --> Will be executed while login without google
-export async function getUserReceptionist(
+export async function getUserResto(
   email: string,
 ): Promise<IResponseUserByEmail[]> {
   try {
@@ -72,7 +72,7 @@ export async function getUserReceptionist(
         value: Number(process.env.CLIENT) || 388,
       },
     });
-    logger.info({data: result, message: "User Query result"});
+    logger.info({ data: result, message: "User Query result" });
     return result as IResponseUserByEmail[];
   } catch (error) {
     console.error(error);

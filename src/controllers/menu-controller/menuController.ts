@@ -9,9 +9,10 @@ export default async function getRestoMenuController(
     res: Response,
 ): Promise<void> {
     const distChan = process.env.POS_DIST_CHAN || "01";
+    const waiterId: string = res.locals.user?.UserID;
 
     try {
-        const items = await getRestoMenu(distChan) as IResponseMenu;
+        const items = await getRestoMenu(distChan, waiterId) as IResponseMenu;
         const rawListMenu = items?.d?.results ?? [];
 
         const listMenu = rawListMenu.map((item) => {
