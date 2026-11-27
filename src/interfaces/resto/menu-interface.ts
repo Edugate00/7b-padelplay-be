@@ -19,6 +19,8 @@ export interface IMenuItemOData {
     materialDesc: string;
     materialName: string;
     category: string;
+    disc: string;
+    priceAfterDisc: string;
     listOption?: {
         results: IMenuOptionOData[];
     };

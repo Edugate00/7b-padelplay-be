@@ -34,7 +34,7 @@ export async function requestRead<T = unknown>(endpoint: string): Promise<T> {
   const client = process.env.CLIENT ?? "388";
   const sap = axiosService("SAP");
   const { data } = await sap.get<T>(endpoint, {
-    params: { "sap-client": client }, // axios akan append ?client=...
+    params: { "sap-client": client },
   });
 
   return data;

@@ -12,7 +12,14 @@ export default async function getRestoMenuController(
 
     try {
         const items = await getRestoMenu(distChan) as IResponseMenu;
-        const listMenu = items?.d?.results ?? [];
+        const rawListMenu = items?.d?.results ?? [];
+
+        const listMenu = rawListMenu.map((item) => {
+            return {
+                ...item,
+                disc: `${Math.abs(Number(item.disc) || 0)}%`,
+            };
+        });
 
         res.status(200).json({
             success: true,
