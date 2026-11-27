@@ -10,7 +10,7 @@ export default function loginRoute() {
     if (!req.user) {
       return res.status(401).json({ success: false, message: "Unauthorized" });
     }
-    return res.status(200).json(req.user);
+    return res.status(200).json(res.locals.freshCredentials);
   });
 
   return router;
