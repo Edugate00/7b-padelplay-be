@@ -1,28 +1,30 @@
 export interface IMenuOptionOData {
     materialName: string;
     groupId: string;
-    substitutionNumber: string;
-    optionGroupDescription: string;
-    unitOfMeasure: string;
-    quantity: string;
-    optionDescription: string;
+    groupDesc: string;
+    optionDesc: string;
     optionId: string;
+    price: string;
+}
+
+export interface ICategoryOData {
+    category: string
 }
 
 export interface IMenuItemOData {
     distChan: string;
-    imgUrl: string;
-    unitDesc: string;
+    materialName: string;
+    materialDesc: string;
+    materialGroup: string;
+    materialCondition: string;
     unitPrice: string;
     unit: string;
-    materialCondition: string;
-    materialDesc: string;
-    materialName: string;
-    category: string;
-    disc: string;
-    priceAfterDisc: string;
-    listOption?: {
-        results: IMenuOptionOData[];
+    unitDesc: string;
+    imgUrl: string;
+    price: string;
+    listOption?: { results: IMenuOptionOData[] }
+    listCategory?: {
+        results: ICategoryOData[];
     };
 }
 
@@ -36,6 +38,6 @@ export interface IResponseMenuOption {
 
 export interface IOptionGroup {
     groupId: string;
-    groupLabel: string;
-    options: { key: string; label: string }[];
+    groupDesc?: string;
+    options: { key: string; label: string; price: number | null }[];
 }

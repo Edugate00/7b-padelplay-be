@@ -18,6 +18,7 @@ import "./config/passport/passportConfig"; // Import passport configuration
 
 // --> init express app
 const app = express();
+app.set("etag", false);
 
 // --> Middleware
 app.set("trust proxy", true);

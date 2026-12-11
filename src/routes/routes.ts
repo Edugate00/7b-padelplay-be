@@ -2,6 +2,7 @@ import csurf from "csurf";
 import express from "express";
 import authRouter from "./auth/auth-routes";
 import menuRouter from "./menu/menu-routes";
+import masterRouter from "./master/master-routes";
 import salesOrderRoute from "./sales-order/sales-order-routes";
 import AuthenticatedMiddleware from "../middleware/auth.ts/middleware-authentication";
 
@@ -27,6 +28,7 @@ export default function baseRouter() {
 
   router.use("/auth", authRouter());
   router.use("/resto", [AuthenticatedMiddleware], menuRouter());
+  router.use("/master", [AuthenticatedMiddleware], masterRouter());
   router.use("/sales-order", [AuthenticatedMiddleware], salesOrderRoute());
 
   return router;

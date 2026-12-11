@@ -18,7 +18,6 @@ export default async function getRestoMenuController(
         const listMenu = rawListMenu.map((item) => {
             return {
                 ...item,
-                disc: `${Math.abs(Number(item.disc) || 0)}%`,
             };
         });
 

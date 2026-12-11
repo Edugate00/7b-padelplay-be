@@ -15,7 +15,7 @@ export default async function AuthenticatedMiddleware(
             throw {
                 statusCode: 401,
                 success: false,
-                message: "Unauthorized: Please log in to check-in",
+                message: "Unauthorized: Please log in",
             } as ResponseError;
         }
 
