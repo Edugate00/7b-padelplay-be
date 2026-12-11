@@ -11,7 +11,6 @@ export default function menuRouter() {
     });
 
     router.get("/menu", getRestoMenuController);
-
     router.get("/option", validateMenuOptionQuery, getRestoOptionController);
     return router;
 }
