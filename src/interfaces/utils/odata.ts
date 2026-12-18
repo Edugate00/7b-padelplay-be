@@ -9,6 +9,7 @@ export interface SalesOrderPayload {
   email: string;
   notes: string;
   isHold: string;
+  // salesGroup: string;
   distChan: string;
   waiterId: string;
   tableNumber: string;

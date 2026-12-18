@@ -17,6 +17,46 @@ export const XenditSimulatePaymentSchema = z.object({
   distChan: z.string().trim().min(1, { message: "distChan is required" }),
 });
 
+export const CreateSalesOrderSchema = z.object({
+  customerName: z.string().trim().min(1, { message: "customerName is required" }),
+  phoneNumber: z.string().trim().min(1, { message: "phoneNumber is required" }),
+  email: z.string().trim().email({ message: "email is invalid" }),
+  notes: z.string().optional().default(""),
+  isHold: z.string().optional().default(""),
+  // salesGroup: z.enum(["DIN", "TAW"]),
+  tableNumber: z.string().trim().min(1, { message: "tableNumber is required" }),
+  salesOrderItems: z
+    .array(
+      z.object({
+        itemNumber: z.string().trim().min(1, { message: "itemNumber is required" }),
+        highLevelItem: z.string().trim().min(1, { message: "highLevelItem is required" }),
+        materialId: z.string().trim().min(1, { message: "materialId is required" }),
+        quantity: z
+          .string()
+          .trim()
+          .regex(/^\d+$/, { message: "quantity must be a whole number" }),
+      }),
+    )
+    .min(1, { message: "salesOrderItems must not be empty" }),
+});
+
+export const CreateSalesOrderMW: RequestHandler = (req, res, next) => {
+  const parsed = CreateSalesOrderSchema.safeParse(req.body);
+  if (!parsed.success) {
+    const { fieldErrors, formErrors } = parsed.error.flatten();
+    return res.status(422).json({
+      success: false,
+      message: "Validation failed",
+      errors: {
+        ...fieldErrors,
+        _form: formErrors,
+      },
+    });
+  }
+  res.locals.createSalesOrder = parsed.data;
+  return next();
+};
+
 export const PaymentRequestMW: RequestHandler = (req, res, next) => {
   const parsed = PaymentRequestSchema.safeParse(req.body);
   if (!parsed.success) {
