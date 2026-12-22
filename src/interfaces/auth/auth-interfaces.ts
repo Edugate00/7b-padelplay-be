@@ -65,6 +65,14 @@ export interface IAxiosAuthErrorList {
   errors: IAxiosAuthError[];
 }
 
+export interface IErrorAxios {
+  message: string;
+  messageDetail: string;
+  statusCode: number;
+  details: Promise<ErrorCallback>;
+}
+
+
 export interface IAxiosAuthError {
   location: string;
   msg: string;

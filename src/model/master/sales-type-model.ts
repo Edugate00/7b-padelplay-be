@@ -2,16 +2,6 @@ import mssql from "mssql";
 import { runSelectQuery } from "../../config/db/db-helperQuery";
 import { ISalesTypeRow } from "../../interfaces/master/sales-type-interface";
 
-/**
- * Ambil daftar sales type (sales group).
- *
- * Padanan ABAP:
- *   SELECT tvbvk~vkgrp AS SALES_GROUP, tvgrt~bezei AS SALES_TYPE
- *     FROM tvbvk
- *     INNER JOIN tvgrt ON tvgrt~vkgrp = tvbvk~vkgrp
- *                      AND tvgrt~spras = 'E'
- *    WHERE tvbvk~vkbur = @dist_chan
- */
 export async function getSalesTypes(
     distChan: string,
 ): Promise<ISalesTypeRow[]> {

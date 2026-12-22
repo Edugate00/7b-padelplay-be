@@ -1,7 +1,7 @@
 export interface PriceDetail {
-    SalesOrderID: string;
-    SalesOrderPrice: number;
-    Location: string;
+  SalesOrderID: string;
+  SalesOrderPrice: number;
+  Location: string;
 };
 
 export interface XenditPaymentRequestResponse {
@@ -41,4 +41,36 @@ export interface PaymentRequestAction {
   type: string;
   descriptor: string;
   value: string;
+}
+
+
+export interface IPayloadRestoSOItem {
+  itemNumber: string;
+  highLevelItem: string;
+  materialId: string;
+  quantity: string;
+}
+
+export interface IPayloadODataCreateRestoSO {
+  customerName: string;
+  phoneNumber: string;
+  email: string;
+  notes: string;
+  isHold: string;
+  distChan: string;
+  waiterId: string;
+  tableNumber: string;
+  salesType: string;
+  salesOrderItems: IPayloadRestoSOItem[];
+}
+
+export interface IResultCreateRestoSO {
+  d: { salesDocument?: string; notes?: string };
+}
+
+
+export interface ICartLine {
+  materialNo: string;
+  quantity: number;
+  options?: { key: string }[]; // key = optionId dari listOptionSet
 }

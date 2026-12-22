@@ -5,7 +5,7 @@ export const PaymentRequestSchema = z.object({
   bookingID: z.preprocess(
     (v) => (typeof v === "string" ? v : ""),
     z.string().trim().min(1, { message: "bookingID is required" }),
-  )
+  ),
 });
 
 export const XenditSimulatePaymentSchema = z.object({
@@ -17,31 +17,28 @@ export const XenditSimulatePaymentSchema = z.object({
   distChan: z.string().trim().min(1, { message: "distChan is required" }),
 });
 
-export const CreateSalesOrderSchema = z.object({
-  customerName: z.string().trim().min(1, { message: "customerName is required" }),
-  phoneNumber: z.string().trim().min(1, { message: "phoneNumber is required" }),
-  email: z.string().trim().email({ message: "email is invalid" }),
-  notes: z.string().optional().default(""),
-  isHold: z.string().optional().default(""),
-  // salesGroup: z.enum(["DIN", "TAW"]),
-  tableNumber: z.string().trim().min(1, { message: "tableNumber is required" }),
-  salesOrderItems: z
+export const CreateSalesOrderBodySchema = z.object({
+  tableNumber: z.coerce.string().trim().min(1, { message: "tableNumber is required" }),
+  customer: z
+    .object({
+      name: z.string().trim().optional(),
+      phone: z.string().trim().optional(),
+      email: z.string().trim().email().optional().or(z.literal("")),
+    })
+    .optional(),
+  items: z
     .array(
       z.object({
-        itemNumber: z.string().trim().min(1, { message: "itemNumber is required" }),
-        highLevelItem: z.string().trim().min(1, { message: "highLevelItem is required" }),
-        materialId: z.string().trim().min(1, { message: "materialId is required" }),
-        quantity: z
-          .string()
-          .trim()
-          .regex(/^\d+$/, { message: "quantity must be a whole number" }),
+        materialNo: z.string().trim().min(1),
+        quantity: z.number().int().positive(),
+        options: z.array(z.object({ key: z.string().trim().min(1) })).optional(),
       }),
     )
-    .min(1, { message: "salesOrderItems must not be empty" }),
+    .min(1, { message: "items must not be empty" }),
 });
 
 export const CreateSalesOrderMW: RequestHandler = (req, res, next) => {
-  const parsed = CreateSalesOrderSchema.safeParse(req.body);
+  const parsed = CreateSalesOrderBodySchema.safeParse(req.body);
   if (!parsed.success) {
     const { fieldErrors, formErrors } = parsed.error.flatten();
     return res.status(422).json({
@@ -70,7 +67,7 @@ export const PaymentRequestMW: RequestHandler = (req, res, next) => {
       },
     });
   }
-  res.locals.order = parsed.data; 
+  res.locals.order = parsed.data;
   return next();
 };
 
