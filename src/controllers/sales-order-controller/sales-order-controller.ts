@@ -37,18 +37,13 @@ export default async function createSalesOrderController(
   req: Request,
   res: Response,
 ): Promise<void> {
-  const distChan = process.env.POS_DIST_CHAN || "01";
-  const waiterId: string = res.locals.user?.UserID;
+  const distChan = res.locals.user.Location;
+  const waiterId = res.locals.user?.UserID;
   const { items, customer, tableNumber, salesType } = req.body;
-
-  if (!waiterId) {
-    res.status(401).json({ success: false, message: "Unauthorized" });
-    return;
-  }
 
   try {
     const payload: IPayloadODataCreateRestoSO = {
-      customerName: customer?.name || "Guest",
+      customerName: customer?.name ?? "",
       phoneNumber: customer?.phone ?? "",
       email: customer?.email ?? "",
       notes: "",

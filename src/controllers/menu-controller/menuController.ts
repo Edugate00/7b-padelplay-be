@@ -8,7 +8,7 @@ export default async function getRestoMenuController(
     req: Request,
     res: Response,
 ): Promise<void> {
-    const distChan = process.env.POS_DIST_CHAN || "01";
+    const distChan = res.locals.user.Location;
     const waiterId: string = res.locals.user?.UserID;
 
     try {

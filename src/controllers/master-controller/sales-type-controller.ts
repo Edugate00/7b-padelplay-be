@@ -7,7 +7,7 @@ export default async function getSalesTypeController(
     _req: Request,
     res: Response,
 ): Promise<void> {
-    const distChan = process.env.POS_DIST_CHAN || "01";
+    const distChan = res.locals.user.Location;
 
     try {
         const rows = await getSalesTypes(distChan);

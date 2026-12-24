@@ -12,7 +12,11 @@ export default function salesOrderRoute() {
         });
     });
 
-    router.post("/", [CreateSalesOrderMW], createSalesOrderController);
+    router.post(
+        "/create-sales-order",
+        [CreateSalesOrderMW],
+        createSalesOrderController,
+    );
 
     // Xendit Routes
     router.post("/xendit", [PaymentRequestMW], paymentXenditController);

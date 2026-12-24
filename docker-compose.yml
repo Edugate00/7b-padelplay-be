@@ -1,0 +1,50 @@
+x-api-base: &api_base
+  build:
+    context: .
+    dockerfile: Dockerfile
+  env_file: [.env]
+  restart: unless-stopped
+  networks: [backend]
+
+services:
+  api-dev:
+    <<: *api_base
+    profiles: ["dev"]
+    container_name: resto7b-api-dev
+    image: resto7b/be-dev:DEV
+    environment:
+      NODE_ENV: DEV
+      ENV_TAG: DEV
+      DB_HOST: ${DB_HOST_DEV}
+      DB_NAME: ${DB_NAME_DEV}
+      BACKEND_BASE_URL: ${BACKEND_BASE_URL_DEV}
+      FRONTEND_DEVELOPMENT_URL: ${FRONTEND_URL_DEV}
+    ports:
+      - "8097:8000"
+    volumes:
+      - uploads_dev:/app/assets/images
+
+  api-prd:
+    <<: *api_base
+    profiles: ["prd"]
+    container_name: resto7b-api-prd
+    image: resto7b/be-prd:PRD
+    environment:
+      NODE_ENV: PRD
+      ENV_TAG: PRD
+      DB_HOST: ${DB_HOST_PRD}
+      DB_NAME: ${DB_NAME_PRD}
+      BACKEND_BASE_URL: ${BACKEND_BASE_URL_PRD}
+      FRONTEND_DEVELOPMENT_URL: ${FRONTEND_URL_PRD}
+    ports:
+      - "8095:8000"
+    volumes:
+      - uploads_prd:/app/assets/images
+
+volumes:
+  uploads_dev:
+  uploads_prd:
+
+networks:
+  backend:
+    driver: bridge
